@@ -1,0 +1,25 @@
+/* Stage keeps the camera's aspect ratio (--ar is set from JS once the video starts). */
+.stage {
+  aspect-ratio: var(--ar, 16 / 9);
+  width: min(100%, calc((100vh - 1.5rem) * var(--ar, 1.7778)));
+  max-height: 100%;
+}
+
+/* Mirror effect: flipping the whole layer means video, drawing and cursor
+   all stay aligned, and landmark coordinates can be used unflipped. */
+.mirror { transform: scaleX(-1); }
+.mirror video { object-fit: fill; }
+
+.panel-title { font-size: 0.8rem; font-weight: 700; color: #94a3b8; margin-bottom: 0.5rem; }
+
+.mode-btn, .action-btn {
+  padding: 0.5rem 0.75rem; border-radius: 0.5rem; font-size: 0.875rem; font-weight: 500;
+  background: #1e293b; color: #cbd5e1; border: 1px solid #334155; transition: background 0.15s, border-color 0.15s;
+}
+.mode-btn:hover, .action-btn:hover { background: #334155; }
+.mode-btn.active { background: #0e7490; border-color: #22d3ee; color: #fff; }
+.action-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+button:focus-visible, input:focus-visible { outline: 2px solid #22d3ee; outline-offset: 2px; }
+
+.swatch { width: 1.75rem; height: 1.75rem; border-radius: 9999px; border: 2px solid #1e293b; cursor: pointer; }
+.swatch.active { border-color: #fff; transform: scale(1.1); }
